@@ -1,0 +1,50 @@
+{
+  "name": "dsh-client-ui-read-animated-image",
+  "version": "0.1.0",
+  "description": "Web GUI row for the read_animated_image tool: envelope facts plus a contact-sheet image card in the tool-call list.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/stub.d.ts",
+      "default": "./lib/stub.js"
+    },
+    "./client": "./lib/client.js"
+  },
+  "files": [
+    "lib/",
+    "src/",
+    "test/",
+    "scripts/",
+    "README.md",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint src/ test/",
+    "selftest": "node test/derivation.mjs && node test/bundle-shape.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-tool": ">=0.2.2-alpha.2",
+    "@deepseek-ai/dsh-client-ui-conversation": ">=0.2.2-alpha.2",
+    "@deepseek-ai/dsh-attachment": ">=0.2.2-alpha.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.6",
+    "@types/react": "^19.3.3",
+    "@typescript-eslint/eslint-plugin": "^8.70.1",
+    "@typescript-eslint/parser": "^8.70.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.11.0",
+    "typescript": "^5.9.3"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

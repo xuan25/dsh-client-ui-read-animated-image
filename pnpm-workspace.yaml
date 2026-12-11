@@ -1,0 +1,9 @@
+# Deploy-form pin: peers resolve through the framework install scope, never
+# through registry copies (a second realm would break install-scope resolution).
+autoInstallPeers: false
+# pnpm 12 gates dependency build scripts; esbuild's postinstall only
+# validates/locates the platform binary, but an unapproved script makes the
+# install exit non-zero, which would break the bare-install deploy step.
+# (allowBuilds entry written by `pnpm approve-builds esbuild`.)
+allowBuilds:
+  esbuild: true

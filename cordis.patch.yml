@@ -1,0 +1,8 @@
+# dsh-client-ui-read-animated-image: cordis bundle patch that registers the
+# plugin in the profile. The server half is a no-op shell; all GUI work rides
+# the ./client bundle export. The bundle carries no config values of its own,
+# so config is empty.
+- insert:
+    - id: dsh-client-ui-read-animated-image
+      name: 'dsh-client-ui-read-animated-image'
+      config: {}
